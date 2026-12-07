@@ -1,39 +1,74 @@
 # reverie
 
-### *A thoughtful space for your thoughts.*
+### Your Thoughts, Your Space.
 
-Reverie is an AI powered journaling application that helps users organize their notes and reflect on their thoughts through AI conversations.
+Reverie is a personal note-taking application designed to provide a calm, distraction-free space to write, organize, and manage your thoughts. It combines a minimal notebook-style interface with secure authentication, note management, and AI-powered assistance.
 
-**Tech Stack:** Node.js, Express, TypeScript, PostgreSQL, Prisma and Groq.
+**Live Demo:** [Reverie](https://reverienote.vercel.app)
 
-## Getting Started
+---
 
-### 1. Clone the repository
+## Overview
 
-    git clone [https://github.com/gameotiw1209/reverie.git]
-    cd reverie/backend
-    npm install
+Reverie brings the simplicity of a traditional notebook into a modern web application. Users can create and manage personal notes, write without unnecessary distractions, and use AI assistance to explore and develop their ideas.
 
-### 2. Configure environment variables
+The application focuses on a clean writing experience, intuitive interactions, and secure handling of user data.
 
-Create a `.env` file inside `backend` and add your credentials.
+## Features
 
-    DATABASE_URL="your_database_url"
-    JWT_SECRET="your_secret_key"
-    GROQ_API_KEY="your_groq_api_key"
-    NODE_ENV="development"
+- **Personal Notebook:** Create, edit, and delete notes in your individual workspace.
+- **User Authentication:** Register, log in, and securely manage your account.
+- **AI-Powered Assistance:** Interact with an AI assistant using the context of your selected note.
+- **Note Management:** Search through notes and quickly access saved content.
+- **Notebook-Style Editor:** A minimal writing interface designed to keep the focus on your thoughts.
+- **Responsive Interface:** Designed to work across different screen sizes.
+- **Ambient Experience:** Background visuals and optional ambient audio.
+- **Keyboard Shortcuts:** Convenient shortcuts for common actions.
 
-### 3. Initialize and run
+## Tech Stack
 
-    npx prisma generate
-    npx prisma migrate dev
-    npm run build
-    npm start
+| Category | Technologies |
+|---|---|
+| Frontend | Next.js, React, TypeScript |
+| Styling | Tailwind CSS |
+| Backend | Node.js, Express.js, TypeScript |
+| Database | PostgreSQL |
+| ORM | Prisma |
+| Authentication | JWT, HTTP-only Cookies, bcrypt |
+| Security | Helmet, CORS |
+| AI Integration | Groq API |
 
-The backend will run at `http://localhost:5000`.
+## Architecture
 
-## Deployment
-
-**Backend:** https://reverie-ucpr.onrender.com
-
-*frontend is almost done just LEFT with AI chat Designing it*
+```text
+                  ┌──────────────────────┐
+                  │        User          │
+                  └──────────┬───────────┘
+                             │
+                             ▼
+                  ┌──────────────────────┐
+                  │   Next.js Frontend   │
+                  │                      │
+                  │  Notebook Interface  │
+                  │  Authentication      │
+                  │  Notes Management    │
+                  │  AI Chat Interface   │
+                  └──────────┬───────────┘
+                             │
+                          REST API
+                             │
+                             ▼
+                  ┌──────────────────────┐
+                  │   Express Backend    │
+                  │                      │
+                  │  Authentication      │
+                  │  Notes API           │
+                  │  AI Chat API         │
+                  └──────────┬───────────┘
+                             │
+                 ┌───────────┴───────────┐
+                 ▼                       ▼
+       ┌──────────────────┐    ┌──────────────────┐
+       │   PostgreSQL     │    │     Groq API     │
+       │    Database      │    │   AI Responses   │
+       └──────────────────┘    └──────────────────┘
